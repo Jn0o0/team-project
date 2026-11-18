@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
+import { Search } from "lucide-react";
 
 const categories = [
   "All electronics",
@@ -19,7 +20,12 @@ const ratingOptions = [
   { label: "4 stars & up", value: 4 },
   { label: "3 stars & up", value: 3 },
 ];
-
+const sortOptions = [
+  { label: "Featured", value: "featured" },
+  { label: "Price: Low to High", value: "price-asc" },
+  { label: "Price: High to Low", value: "price-desc" },
+  { label: "Top rated", value: "rating" },
+];
 function Shop() {
   const [products] = useState([]);
   const [category, setCategory] = useState("All electronics");
@@ -28,6 +34,8 @@ function Shop() {
   const [maxPrice, setMaxPrice] = useState(MAX_PRICE);
   const [minRating, setMinRating] = useState(0);
   const [inStockOnly, setInStockOnly] = useState(false);
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("featured");
 
   function toggleBrand(brand) {
     setBrands((prev) =>
@@ -42,7 +50,41 @@ function Shop() {
     setMaxPrice(MAX_PRICE);
     setMinRating(0);
     setInStockOnly(false);
+    setSearch("");
   }
+
+  const visibleProducts = products
+    .filter((product) => {
+      const text = search.trim().toLowerCase();
+
+      const matchesCategory =
+        category === "All electronics" || product.category === category;
+      const matchesBrand =
+        brands.length === 0 || brands.includes(product.brand);
+      const matchesPrice =
+        product.price >= minPrice && product.price <= maxPrice;
+      const matchesRating = product.rating >= minRating;
+      const matchesStock = !inStockOnly || product.inStock;
+      const matchesSearch =
+        text === "" ||
+        product.name.toLowerCase().includes(text) ||
+        product.brand.toLowerCase().includes(text);
+
+      return (
+        matchesCategory &&
+        matchesBrand &&
+        matchesPrice &&
+        matchesRating &&
+        matchesStock &&
+        matchesSearch
+      );
+    })
+    .sort((a, b) => {
+      if (sort === "price-asc") return a.price - b.price;
+      if (sort === "price-desc") return b.price - a.price;
+      if (sort === "rating") return b.rating - a.rating;
+      return 0;
+    });
 
   return (
     <main>
@@ -187,15 +229,42 @@ function Shop() {
           </aside>
 
           <div>
-            <p className="text-sm text-gray-600">{products.length} products</p>
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-gray-600">
+                {visibleProducts.length} products
+              </p>
 
-            {products.length === 0 && (
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="h-12 rounded-lg border border-gray-200 bg-white px-4 text-sm text-slate-900 outline-none"
+              >
+                {sortOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    Sort: {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mt-6 flex h-12 items-center gap-3 rounded-lg bg-slate-50 px-4">
+              <Search size={18} className="shrink-0 text-gray-500" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search products or brands"
+                className="w-full bg-transparent text-sm outline-none placeholder:text-gray-500"
+              />
+            </div>
+
+            {visibleProducts.length === 0 && (
               <p className="mt-6 text-gray-500">No products found.</p>
             )}
 
-            {products.length > 0 && (
+            {visibleProducts.length > 0 && (
               <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                {products.map((product) => (
+                {visibleProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
