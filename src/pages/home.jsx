@@ -2,6 +2,7 @@ import React from 'react'
 import Hero from '../components/Hero'
 import Navbar from '../components/Navbar'
 import HeroSection from '../components/HeroSection'
+import Footer from '../components/Footer'
 
 
 export default function home() {
@@ -12,6 +13,7 @@ export default function home() {
         <Hero />
         <HeroSection/>
       </main>
+      <Footer />
     </div>
   )
 }
