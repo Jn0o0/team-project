@@ -8,7 +8,6 @@ import Footer from '../components/Footer'
 export default function home() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white">
-      <Navbar />
       <main>
         <Hero />
         <HeroSection/>
