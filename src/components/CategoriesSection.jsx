@@ -13,32 +13,31 @@ export default function CategoriesSection() {
     <section className='mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-[120px] lg:py-16'>
       <h2 className='text-3xl font-semibold leading-[1.12] lg:text-4xl text-[#111827]'>Find your next upgrade</h2>
       <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
-        <div className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
+        <Link to='/shop' className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
           <img src={smart_ph} alt='Iphone' className='h-[88px] w-full max-w-[148px] object-contain'/>
           <span className="text-[13px] font-semibold text-[#111827]">Smartphones</span>
-        </div>
-        <div className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
+        </Link>
+        <Link to='/shop' className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
           <img src={laptop_ph} alt='Laptop' className='h-[88px] w-full max-w-[148px] object-contain'/>
           <span className="text-[13px] font-semibold text-[#111827]">Laptops</span>
-        </div>
-        <div className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
+        </Link>
+        <Link to='/shop' className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
           <img src={tablet_ph} alt='Tablet' className='h-[88px] w-full max-w-[148px] object-contain'/>
           <span className="text-[13px] font-semibold text-[#111827]">Tablets</span>
-        </div>
-        <div className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
+        </Link>
+        <Link to='/shop' className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
           <img src={headphone_ph} alt='Headphone' className='h-[88px] w-full max-w-[148px] object-contain'/>
           <span className="text-[13px] font-semibold text-[#111827]">Headphones</span>
-        </div>
-        <div className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
+        </Link>
+        <Link to='/shop' className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
           <img src={smartwatch_ph} alt='Smartwatche' className='h-[88px] w-full max-w-[148px] object-contain'/>
           <span className="text-[13px] font-semibold text-[#111827]">Smartwatches</span>
-        </div>
-        <div className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
+        </Link>
+        <Link to='/shop' className='flex flex-col items-center gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-shadow hover:shadow-md'>
           <img src={accessories_ph} alt='Accessorie' className='h-[88px] w-full max-w-[148px] object-contain'/>
           <span className="text-[13px] font-semibold text-[#111827]">Accessories</span>
-        </div>
+        </Link>
       </div>
-
     </section>
     </>
   )
