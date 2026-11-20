@@ -221,7 +221,7 @@ export default function Favorites() {
                     </h3>
 
                     <div className="mt-2 flex items-center gap-1 text-[11px] text-gray-500">
-                      <span className="text-amber-400">★</span>
+                      <span className="text-xs text-gray-600">★</span>
                       <span>{product.rating || "4.5"}</span>
                     </div>
 
