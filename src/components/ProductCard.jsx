@@ -1,17 +1,22 @@
 import { useState, useEffect } from "react";
-import { Heart } from "lucide-react";
+import { Heart, Check } from "lucide-react";
 import {
   isProductFavorited,
   toggleLocalFavorite,
+  addToLocalCart,
 } from "../services/shopService";
 
 function formatPrice(value) {
   if (typeof value !== "number" || isNaN(value)) return "$0.00";
-  return value.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  return value.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
 }
 
 function ProductCard({ product }) {
   const [isFav, setIsFav] = useState(false);
+  const [isAdded, setIsAdded] = useState(false);
 
   useEffect(() => {
     setIsFav(isProductFavorited(product.id));
@@ -21,7 +26,10 @@ function ProductCard({ product }) {
     };
 
     window.addEventListener("voltra_update", handleUpdate);
-    return () => window.removeEventListener("voltra_update", handleUpdate);
+
+    return () => {
+      window.removeEventListener("voltra_update", handleUpdate);
+    };
   }, [product.id]);
 
   const discount =
@@ -31,6 +39,16 @@ function ProductCard({ product }) {
 
   function handleToggleFav() {
     toggleLocalFavorite(product);
+  }
+
+  function handleAddToCart() {
+    addToLocalCart(product, 1);
+
+    setIsAdded(true);
+
+    setTimeout(() => {
+      setIsAdded(false);
+    }, 1500);
   }
 
   return (
@@ -70,15 +88,18 @@ function ProductCard({ product }) {
       <p className="mt-4 text-xs uppercase tracking-wide text-gray-500">
         {product.brand}
       </p>
+
       <h3 className="mt-1 min-h-12 font-semibold text-slate-900 line-clamp-2">
         {product.name || product.title}
       </h3>
+
       <p className="mt-2 text-xs text-gray-600">★ {product.rating}</p>
 
       <div className="mt-2 flex items-baseline gap-2">
         <span className="text-2xl font-bold text-slate-900">
           {formatPrice(product.price)}
         </span>
+
         {product.oldPrice && (
           <span className="text-xs text-gray-500 line-through">
             {formatPrice(product.oldPrice)}
@@ -86,8 +107,20 @@ function ProductCard({ product }) {
         )}
       </div>
 
-      <button className="mt-4 h-12 w-full rounded-lg bg-blue-600 font-semibold text-white transition hover:bg-blue-700">
-        Add to cart
+      <button
+        onClick={handleAddToCart}
+        className={`mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg font-semibold text-white transition ${
+          isAdded ? "bg-emerald-600" : "bg-blue-600 hover:bg-blue-700"
+        }`}
+      >
+        {isAdded ? (
+          <>
+            <Check size={18} />
+            Added to cart!
+          </>
+        ) : (
+          "Add to cart"
+        )}
       </button>
     </article>
   );

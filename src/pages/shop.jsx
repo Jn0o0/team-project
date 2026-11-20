@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
@@ -81,9 +80,7 @@ function Shop() {
         const data = await response.json();
 
         const electronics = data.products
-          .filter((product) =>
-            electronicsCategories.includes(product.category),
-          )
+          .filter((product) => electronicsCategories.includes(product.category))
           .filter((product) => {
             const title = product.title.toLowerCase();
 
@@ -96,12 +93,7 @@ function Shop() {
 
             const oldPrice =
               discount < 100
-                ? Number(
-                    (
-                      product.price /
-                      (1 - discount / 100)
-                    ).toFixed(2),
-                  )
+                ? Number((product.price / (1 - discount / 100)).toFixed(2))
                 : product.price;
 
             return {
@@ -201,13 +193,11 @@ function Shop() {
         brands.length === 0 || brands.includes(product.brand);
 
       const matchesPrice =
-        product.price >= minPrice &&
-        product.price <= maxPrice;
+        product.price >= minPrice && product.price <= maxPrice;
 
       const matchesRating = product.rating >= minRating;
 
-      const matchesStock =
-        !inStockOnly || product.stock > 0;
+      const matchesStock = !inStockOnly || product.stock > 0;
 
       const matchesSearch =
         text === "" ||
@@ -254,7 +244,8 @@ function Shop() {
           </p>
 
           <h1 className="mt-6 text-5xl font-bold tracking-tight text-slate-900">
-            Good tech. Great choices.
+            Good tech 
+            Great choices
           </h1>
 
           <p className="mt-4 text-lg text-gray-500">
@@ -266,9 +257,7 @@ function Shop() {
       <section className="mx-auto max-w-7xl px-6 py-10">
         <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
           <aside className="h-fit rounded-2xl bg-slate-50 p-6">
-            <h2 className="text-xl font-semibold text-slate-900">
-              Filters
-            </h2>
+            <h2 className="text-xl font-semibold text-slate-900">Filters</h2>
 
             <button
               onClick={resetFilters}
@@ -301,9 +290,7 @@ function Shop() {
               ))}
             </div>
 
-            <h3 className="mt-6 text-sm font-semibold text-slate-900">
-              Brand
-            </h3>
+            <h3 className="mt-6 text-sm font-semibold text-slate-900">Brand</h3>
 
             <div className="mt-3 flex flex-col gap-3">
               {brandOptions.map((brand) => (
@@ -334,7 +321,6 @@ function Shop() {
             <div className="mt-4 flex flex-col gap-4">
               <label className="text-xs text-gray-600">
                 Min ${minPrice.toLocaleString()}
-
                 <input
                   type="range"
                   min="0"
@@ -342,9 +328,7 @@ function Shop() {
                   step="50"
                   value={minPrice}
                   onChange={(e) =>
-                    setMinPrice(
-                      Math.min(Number(e.target.value), maxPrice)
-                    )
+                    setMinPrice(Math.min(Number(e.target.value), maxPrice))
                   }
                   className="mt-2 block w-full accent-blue-600"
                 />
@@ -352,7 +336,6 @@ function Shop() {
 
               <label className="text-xs text-gray-600">
                 Max ${maxPrice.toLocaleString()}
-
                 <input
                   type="range"
                   min="0"
@@ -360,9 +343,7 @@ function Shop() {
                   step="50"
                   value={maxPrice}
                   onChange={(e) =>
-                    setMaxPrice(
-                      Math.max(Number(e.target.value), minPrice)
-                    )
+                    setMaxPrice(Math.max(Number(e.target.value), minPrice))
                   }
                   className="mt-2 block w-full accent-blue-600"
                 />
@@ -396,12 +377,9 @@ function Shop() {
               <input
                 type="checkbox"
                 checked={inStockOnly}
-                onChange={() =>
-                  setInStockOnly((prev) => !prev)
-                }
+                onChange={() => setInStockOnly((prev) => !prev)}
                 className="accent-blue-600"
               />
-
               In stock only
             </label>
           </aside>
@@ -418,10 +396,7 @@ function Shop() {
                 className="h-12 rounded-lg border border-gray-200 bg-white px-4 text-sm text-slate-900 outline-none"
               >
                 {sortOptions.map((option) => (
-                  <option
-                    key={option.value}
-                    value={option.value}
-                  >
+                  <option key={option.value} value={option.value}>
                     Sort: {option.label}
                   </option>
                 ))}
@@ -429,10 +404,7 @@ function Shop() {
             </div>
 
             <div className="mt-6 flex h-12 items-center gap-3 rounded-lg bg-slate-50 px-4">
-              <Search
-                size={18}
-                className="shrink-0 text-gray-500"
-              />
+              <Search size={18} className="shrink-0 text-gray-500" />
 
               <input
                 type="text"
@@ -450,9 +422,7 @@ function Shop() {
             )}
 
             {!loading && error && (
-              <p className="mt-8 text-center text-red-500">
-                {error}
-              </p>
+              <p className="mt-8 text-center text-red-500">{error}</p>
             )}
 
             {!loading && !error && visibleProducts.length === 0 && (
@@ -464,10 +434,7 @@ function Shop() {
             {!loading && !error && visibleProducts.length > 0 && (
               <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {visibleProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                  />
+                  <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             )}
