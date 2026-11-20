@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Search, Heart, ShoppingCart, Menu, X } from 'lucide-react'
-
+import { getFavoritesCount } from '../services/shopService'
 
 const links = [
   { to: '/shop', label: 'Shop' },
@@ -10,13 +10,23 @@ const links = [
 ]
 
 export default function Navbar() {
-  
-  const favoritesCount = 0;
+  const [favoritesCount, setFavoritesCount] = useState(0)
 
   const navigate = useNavigate()
   const location = useLocation()
   const [term, setTerm] = useState('')
   const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    setFavoritesCount(getFavoritesCount())
+
+    const handleUpdate = () => {
+      setFavoritesCount(getFavoritesCount())
+    }
+
+    window.addEventListener('voltra_update', handleUpdate)
+    return () => window.removeEventListener('voltra_update', handleUpdate)
+  }, [])
 
   useEffect(() => {
     setOpen(false)
@@ -52,7 +62,7 @@ export default function Navbar() {
 
   const icons = (
     <>
-      <Link to="/favorites" className="relative" aria-label="Favorites">
+      <Link to="/favorites" className="relative text-gray-900 hover:text-blue-600 transition" aria-label="Favorites">
         <Heart size={24} />
         {favoritesCount > 0 && (
           <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-[10px] font-semibold text-white">
@@ -60,9 +70,9 @@ export default function Navbar() {
           </span>
         )}
       </Link>
-      <Link to="/cart" aria-label="Cart">
+      <div className="relative text-gray-900 cursor-default" aria-label="Cart">
         <ShoppingCart size={24} />
-      </Link>
+      </div>
     </>
   )
 
@@ -98,19 +108,11 @@ export default function Navbar() {
         </div>
 
         {open && (
-          <div className="border-t border-gray-100 px-6 pb-6 pt-4 lg:hidden">
-            {searchForm('w-full')}
-            <nav className="mt-4 flex flex-col">
+          <div className="border-t border-gray-200 px-6 py-6 lg:hidden">
+            {searchForm('mb-6')}
+            <nav className="flex flex-col gap-4">
               {links.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `border-b border-gray-100 py-4 text-base font-medium ${
-                      isActive ? 'text-blue-600' : 'text-gray-900'
-                    }`
-                  }
-                >
+                <NavLink key={link.to} to={link.to} className={linkClass}>
                   {link.label}
                 </NavLink>
               ))}
