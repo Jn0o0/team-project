@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import { Search } from "lucide-react";
 
@@ -58,8 +58,14 @@ function Shop() {
   const [maxPrice, setMaxPrice] = useState(MAX_PRICE);
   const [minRating, setMinRating] = useState(0);
   const [inStockOnly, setInStockOnly] = useState(false);
-  const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") || "";
+
+  function setSearch(value) {
+    setSearchParams(value ? { q: value } : {}, { replace: true });
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -244,8 +250,7 @@ function Shop() {
           </p>
 
           <h1 className="mt-6 text-5xl font-bold tracking-tight text-slate-900">
-            Good tech 
-            Great choices
+            Good tech. Great choices.
           </h1>
 
           <p className="mt-4 text-lg text-gray-500">
