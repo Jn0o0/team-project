@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Lock, Package, CreditCard, CheckCircle2, ShoppingBag, AlertCircle } from "lucide-react";
 import {
   getLocalCart,
@@ -12,6 +12,7 @@ function formatPrice(val) {
 }
 
 export default function Checkout() {
+  const navigate = useNavigate();
   const [cart, setCart] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderConfirmed, setOrderConfirmed] = useState(null);
@@ -128,22 +129,7 @@ export default function Checkout() {
         },
       });
 
-      setOrderConfirmed({
-        orderId: result.orderId,
-        estimatedDelivery: result.estimatedDelivery,
-        customer: {
-          name: `${formData.firstName} ${formData.lastName}`,
-          email: formData.email,
-        },
-        shippingAddress: {
-          address: formData.address,
-          city: formData.city,
-          state: formData.state,
-        },
-        total: total,
-      });
-
-      setCart([]);
+      navigate(`/order-confirmation/${result.orderId}`);
     } catch (err) {
       setErrorMessage("An error occurred while processing your order. Please try again.");
     } finally {

@@ -6,6 +6,9 @@ import Layout from "./components/Layout";
 import Favorites from "./pages/Favorites";
 import Checkout from "./pages/Checkout";
 import AboutUs from "./pages/AboutUs";
+import Cart from "./pages/Cart";
+import OrderConfirmation from "./pages/OrderConfirmation";
+
 
 function App() {
   return (
@@ -18,6 +21,8 @@ function App() {
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/about" element={<AboutUs />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/order-confirmation/:orderId?" element={<OrderConfirmation />} />
         </Route>
       </Routes>
     </>

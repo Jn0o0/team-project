@@ -70,9 +70,9 @@ export default function Navbar() {
           </span>
         )}
       </Link>
-      <div className="relative text-gray-900 cursor-default" aria-label="Cart">
+      <Link to="/cart" className="relative text-gray-900 hover:text-blue-600 transition" aria-label="Cart">
         <ShoppingCart size={24} />
-      </div>
+      </Link>
     </>
   )
 
