@@ -5,6 +5,7 @@ import {
   toggleLocalFavorite,
   addToLocalCart,
 } from "../services/shopService";
+import { Link } from "react-router-dom";
 
 function formatPrice(value) {
   if (typeof value !== "number" || isNaN(value)) return "$0.00";
@@ -78,11 +79,13 @@ function ProductCard({ product }) {
           />
         </button>
 
-        <img
-          src={product.image || product.thumbnail}
-          alt={product.name || product.title}
-          className="h-40 object-contain"
-        />
+        <Link to={`/product/${product.id}`}>
+          <img
+            src={product.image || product.thumbnail}
+            alt={product.name || product.title}
+            className="h-40 object-contain cursor-pointer"
+          />
+        </Link>
       </div>
 
       <p className="mt-4 text-xs uppercase tracking-wide text-gray-500">
@@ -90,7 +93,12 @@ function ProductCard({ product }) {
       </p>
 
       <h3 className="mt-1 min-h-12 font-semibold text-slate-900 line-clamp-2">
-        {product.name || product.title}
+        <Link
+          to={`/product/${product.id}`}
+          className="hover:text-blue-600"
+        >
+          {product.name || product.title}
+        </Link>
       </h3>
 
       <p className="mt-2 text-xs text-gray-600">★ {product.rating}</p>
