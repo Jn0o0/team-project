@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Search, Heart, ShoppingCart, Menu, X } from 'lucide-react'
-import { getFavoritesCount } from '../services/shopService'
+import { getFavoritesCount, getLocalCart } from '../services/shopService'
+
+// Total units in the cart (two of the same product count as 2).
+function getCartCount() {
+  return getLocalCart().reduce((sum, item) => sum + (item.quantity || 1), 0)
+}
 
 const links = [
   { to: '/shop', label: 'Shop' },
@@ -11,6 +16,7 @@ const links = [
 
 export default function Navbar() {
   const [favoritesCount, setFavoritesCount] = useState(0)
+  const [cartCount, setCartCount] = useState(0)
 
   const navigate = useNavigate()
   const location = useLocation()
@@ -19,9 +25,11 @@ export default function Navbar() {
 
   useEffect(() => {
     setFavoritesCount(getFavoritesCount())
+    setCartCount(getCartCount())
 
     const handleUpdate = () => {
       setFavoritesCount(getFavoritesCount())
+      setCartCount(getCartCount())
     }
 
     window.addEventListener('voltra_update', handleUpdate)
@@ -70,8 +78,17 @@ export default function Navbar() {
           </span>
         )}
       </Link>
-      <Link to="/cart" className="relative text-gray-900 hover:text-blue-600 transition" aria-label="Cart">
+      <Link
+        to="/cart"
+        className="relative text-gray-900 hover:text-blue-600 transition"
+        aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : 'Cart'}
+      >
         <ShoppingCart size={24} />
+        {cartCount > 0 && (
+          <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-semibold text-white">
+            {cartCount > 99 ? '99+' : cartCount}
+          </span>
+        )}
       </Link>
     </>
   )
