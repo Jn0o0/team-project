@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Search, Heart, ShoppingCart, Menu, X } from 'lucide-react'
 import { getFavoritesCount, getLocalCart } from '../services/shopService'
 
-// Total units in the cart (two of the same product count as 2).
+
 function getCartCount() {
   return getLocalCart().reduce((sum, item) => sum + (item.quantity || 1), 0)
 }
