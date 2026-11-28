@@ -154,9 +154,9 @@ export default function OrderConfirmation() {
           <p className="text-[13px] font-semibold uppercase leading-normal text-[#2563EB]">
             Order #{order.orderId}
           </p>
-          <p className="text-xs leading-normal text-gray-500">
+          {/* <p className="text-xs leading-normal text-gray-500">
             Demo order · Simulated payment · No charge made
-          </p>
+          </p> */}
         </section>
 
         {/* Estimated delivery */}

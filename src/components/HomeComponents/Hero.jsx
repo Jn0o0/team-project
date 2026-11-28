@@ -1,5 +1,5 @@
-import Button from './Button.jsx';
-import hero_ph from '../assets/images/herohome.svg'
+import Button from '../Button'
+import hero_ph from '../../assets/images/herohome.svg'
 
 export default function HeroSection() {
   return (

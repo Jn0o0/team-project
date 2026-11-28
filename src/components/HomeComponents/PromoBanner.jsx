@@ -1,6 +1,6 @@
 import React from 'react'
-import airpods_ph from '../assets/images/AirPods.svg'
-import Button from './Button.jsx';
+import airpods_ph from '../../assets/images/AirPods.svg'
+import Button from '../Button';
 
 export default function PromoBanner() {
   return (

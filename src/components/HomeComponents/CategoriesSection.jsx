@@ -1,11 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
-import smart_ph from '../assets/images/Smartphonesimage.png'
-import laptop_ph from '../assets/images/Laptopsimage.png'
-import tablet_ph from '../assets/images/Tabletsimage.svg'
-import headphone_ph from '../assets/images/Headphonesimage.svg'
-import smartwatch_ph from '../assets/images/Smartwatchesimage.svg'
-import accessories_ph from '../assets/images/Accessoriesimage.svg'
+import smart_ph from '../../assets/images/Smartphonesimage.png'
+import laptop_ph from '../../assets/images/Laptopsimage.png'
+import tablet_ph from '../../assets/images/Tabletsimage.svg'
+import headphone_ph from '../../assets/images/Headphonesimage.svg'
+import smartwatch_ph from '../../assets/images/Smartwatchesimage.svg'
+import accessories_ph from '../../assets/images/Accessoriesimage.svg'
 
 export default function CategoriesSection() {
   return (

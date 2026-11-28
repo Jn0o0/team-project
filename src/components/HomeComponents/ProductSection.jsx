@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import Button from './Button.jsx';
-import ProductCard from './ProductCard.jsx';
+import Button from '../Button';
+import ProductCard from '../ProductCard.jsx';
 
 export default function ProductSection({title,subtitle, apiUrl,bg='bg-white'}) {
     const [products,setProducts] = useState([]);
