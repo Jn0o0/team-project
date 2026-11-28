@@ -9,6 +9,7 @@ import AboutUs from "./pages/AboutUs";
 import Cart from "./pages/Cart";
 import OrderConfirmation from "./pages/OrderConfirmation";
 import ProductDetails from "./pages/ProductDetails/ProductDetails";
+import ContactUs from "./pages/ContactUs"
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/order-confirmation/:orderId?" element={<OrderConfirmation />} />
           <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/contact" element={<ContactUs/>}/>
         </Route>
       </Routes>
     </>
