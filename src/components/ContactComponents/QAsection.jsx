@@ -40,7 +40,6 @@ export default function QAsection() {
           <div key={QA.question} className='rounded-xl border border-[#E5E7EB] bg-white p-5'>
             <button type='button' 
             onClick={()=>{setOpen(open === index ? -1 : index)}} 
-            aria-expanded={open===index} 
             className="flex w-full items-center justify-between gap-4 text-left text-[16px] leading-[145%] font-semibold text-[#111827]">
               {QA.question}
               {open===index ?

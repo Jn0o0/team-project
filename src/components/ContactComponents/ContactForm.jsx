@@ -30,7 +30,7 @@ export default function ContactForm() {
     <>
     <form onSubmit={handleSubmit} className='flex flex-col gap-6'>
         <h2 className='text-[28px] leading-normal font-semibold text-[#111827]'>How can we help?</h2>
-        <p className='mt-3 tex-[14px] text-[#6B7280] leading-normal'>We usually reply within 1–2 business days.</p>
+        <p className='mt-3 text-[14px] text-[#6B7280] leading-normal'>We usually reply within 1–2 business days.</p>
         <div className='flex flex-col gap-2'>
             <label className='text-[14px] leading-normal font-medium text-[#111827]'>Full name *</label>
             <input type='text' name='name' value={form.name} onChange={handleChange} placeholder="Enter your full name" required className='h-[50px] w-full rounded-[10px] border border-[#E5E7EB] bg-white p-[14px] text-[14px] leading-normal outline-none focus:border-[#2563EB]'/>
