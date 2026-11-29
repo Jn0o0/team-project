@@ -2,6 +2,7 @@ import React from 'react'
 import ContactHero from '../components/ContactComponents/ContactHero'
 import ContactInfo from '../components/ContactComponents/ContactInfo'
 import ContactForm from '../components/ContactComponents/ContactForm'
+import QAsection from '../components/ContactComponents/QAsection'
 export default function ContactUs() {
   return (
     <>
@@ -10,6 +11,7 @@ export default function ContactUs() {
       <ContactInfo/>
       <ContactForm/>
     </section>
+    <QAsection/>
     </>
   )
 }
