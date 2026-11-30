@@ -11,9 +11,7 @@ export const categories = [
 ];
 
 export const brandOptions = ["Apple", "Samsung", "Huawei"];
-
 export const MAX_PRICE = 2000;
-
 export const ratingOptions = [
   { label: "All ratings", value: 0 },
   { label: "4 stars & up", value: 4 },

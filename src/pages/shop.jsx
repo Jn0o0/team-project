@@ -4,24 +4,44 @@ import ProductCard from "../components/ProductCard";
 import ShopFilters from "../components/ShopFilters";
 import ShopToolbar from "../components/ShopToolbar";
 import useShopProducts from "../hooks/useShopProducts";
-import { MAX_PRICE, matchesCategory } from "../utils/shopHelpers";
+import { MAX_PRICE, categories, matchesCategory } from "../utils/shopHelpers";
 
 function Shop() {
   const { products, loading, error } = useShopProducts();
-  const [category, setCategory] = useState("All electronics");
   const [brands, setBrands] = useState([]);
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(MAX_PRICE);
   const [minRating, setMinRating] = useState(0);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sort, setSort] = useState("featured");
+
   const [searchParams, setSearchParams] = useSearchParams();
+
   const search = searchParams.get("q") || "";
 
+  const categoryParam = searchParams.get("category");
+  const category = categories.includes(categoryParam)
+    ? categoryParam
+    : "All electronics";
+
+  function updateParam(key, value) {
+    const params = new URLSearchParams(searchParams);
+
+    if (value) {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+
+    setSearchParams(params, { replace: true });
+  }
+
   function setSearch(value) {
-    setSearchParams(value ? { q: value } : {}, {
-      replace: true,
-    });
+    updateParam("q", value);
+  }
+
+  function setCategory(value) {
+    updateParam("category", value === "All electronics" ? "" : value);
   }
 
   function toggleBrand(brand) {
@@ -33,13 +53,12 @@ function Shop() {
   }
 
   function resetFilters() {
-    setCategory("All electronics");
+    setSearchParams({}, { replace: true });
     setBrands([]);
     setMinPrice(0);
     setMaxPrice(MAX_PRICE);
     setMinRating(0);
     setInStockOnly(false);
-    setSearch("");
     setSort("featured");
   }
 
@@ -99,7 +118,9 @@ function Shop() {
           </p>
 
           <h1 className="mt-6 text-5xl font-bold tracking-tight text-slate-900">
-            Good tech. Great choices.
+            Good tech
+            <br />
+            Great choices
           </h1>
 
           <p className="mt-4 text-lg text-gray-500">
