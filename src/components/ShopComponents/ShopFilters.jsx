@@ -3,7 +3,7 @@ import {
   brandOptions,
   ratingOptions,
   MAX_PRICE,
-} from "../utils/shopHelpers";
+} from "../../utils/shopHelpers";
 
 export default function ShopFilters({
   category,

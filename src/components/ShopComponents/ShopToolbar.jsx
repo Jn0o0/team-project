@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import { sortOptions } from "../utils/shopHelpers";
+import { sortOptions } from "../../utils/shopHelpers";
 
 export default function ShopToolbar({
   productCount,

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
-import ShopFilters from "../components/ShopFilters";
-import ShopToolbar from "../components/ShopToolbar";
+import ShopFilters from "../components/ShopComponents/ShopFilters";
+import ShopToolbar from "../components/ShopComponents/ShopToolbar";
 import useShopProducts from "../hooks/useShopProducts";
 import { MAX_PRICE, categories, matchesCategory } from "../utils/shopHelpers";
 
@@ -14,11 +14,8 @@ function Shop() {
   const [minRating, setMinRating] = useState(0);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sort, setSort] = useState("featured");
-
   const [searchParams, setSearchParams] = useSearchParams();
-
   const search = searchParams.get("q") || "";
-
   const categoryParam = searchParams.get("category");
   const category = categories.includes(categoryParam)
     ? categoryParam
@@ -131,7 +128,6 @@ function Shop() {
 
       <section className="mx-auto max-w-7xl px-6 py-10">
         <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
-          {/* Filters */}
           <ShopFilters
             category={category}
             setCategory={setCategory}
