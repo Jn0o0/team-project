@@ -233,7 +233,7 @@ export default function OrderConfirmation() {
 
             <div className="flex items-start justify-between text-gray-900">
               <span className="text-lg font-semibold leading-normal">
-                Total paid (simulated)
+                {order.paymobOrderId ? "Total paid" : "Total paid (simulated)"}
               </span>
               <span className="text-[22px] font-bold leading-normal">
                 {formatPrice(total)}
@@ -257,7 +257,16 @@ export default function OrderConfirmation() {
             />
             <DetailBlock
               title="Payment"
-              lines={[order.paymentMethod, "Simulated · No real charge"]}
+              lines={
+                order.paymobOrderId
+                  ? [
+                      order.paymentMethod,
+                      order.paymobTransactionId
+                        ? `Paymob Tx #${order.paymobTransactionId}`
+                        : `Paymob Order #${order.paymobOrderId}`,
+                    ]
+                  : [order.paymentMethod, "Simulated · No real charge"]
+              }
             />
           </aside>
         </div>
