@@ -1,10 +1,9 @@
-// Storage keys
 const FAVORITES_KEY = "voltra_favorites";
 const CART_KEY = "voltra_cart_v4";
 const ORDERS_KEY = "voltra_orders_v4";
 const PENDING_ORDER_KEY = "voltra_pending_order_v4";
 
-// Favorites helpers
+
 export function getLocalFavorites() {
   try {
     const raw = localStorage.getItem(FAVORITES_KEY);
@@ -71,7 +70,7 @@ export function getFavoritesCount() {
   return getLocalFavorites().length;
 }
 
-// Cart helpers
+
 export function getLocalCart() {
   try {
     const raw = localStorage.getItem(CART_KEY);
@@ -144,7 +143,7 @@ function saveConfirmedOrder(orderRecord) {
   window.dispatchEvent(new Event("voltra_update"));
 }
 
-// Order submission (legacy / direct)
+
 export async function submitCheckoutOrder(orderData) {
   const orderId = `ORD-2026-${Math.floor(100000 + Math.random() * 900000)}`;
   const orderRecord = {
@@ -168,7 +167,7 @@ export async function submitCheckoutOrder(orderData) {
   };
 }
 
-// Paymob Gateway helpers
+
 export async function getPaymobConfigStatus() {
   const res = await fetch("/api/paymob/config-status");
   if (!res.ok) {
