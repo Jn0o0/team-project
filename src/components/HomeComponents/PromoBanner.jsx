@@ -11,7 +11,7 @@ export default function PromoBanner() {
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-[#2563EB]">Turn up the everyday</p>
                 <h2 className="text-4xl font-bold leading-[1.12] lg:text-[44px]">Less noise<br />More possibility</h2>
                 <p className="text-base text-[#6B7280]">Find your focus with immersive audio and considered design</p>
-                <Button to_page="/shop" arrow className="w-[200px]">Explore audio</Button>
+                <Button to_page="/shop?category=Headphones" arrow className="w-[200px]">Explore audio</Button>
             </div>
             <img src={airpods_ph} alt="AirPods Max headphones" className="w-full max-w-117.75 object-contain" />
         </div>
