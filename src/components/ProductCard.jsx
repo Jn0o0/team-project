@@ -107,18 +107,16 @@ function ProductCard({ product }) {
         <span className="text-2xl font-bold text-slate-900">
           {formatPrice(product.price)}
         </span>
-
         {product.oldPrice && (
           <span className="text-xs text-gray-500 line-through">
             {formatPrice(product.oldPrice)}
           </span>
         )}
       </div>
-
       <button
         onClick={handleAddToCart}
         className={`mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg font-semibold text-white transition ${
-          isAdded ? "bg-emerald-600" : "bg-blue-600 hover:bg-blue-700"
+          isAdded ? "bg-emerald-600" : "bg-blue-600  hover:bg-blue-700"
         }`}
       >
         {isAdded ? (

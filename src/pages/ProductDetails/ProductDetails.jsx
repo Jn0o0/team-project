@@ -78,12 +78,12 @@ export default function ProductDetails() {
         {loading && (
           <div className="mx-auto max-w-360 px-4 py-12 sm:px-8 lg:px-30">
             <div className="grid animate-pulse gap-16 lg:grid-cols-2">
-              <div className="aspect-568/484 rounded-3xl bg-mist" />
+              <div className="aspect-568/484 rounded-3xl bg-[#F5F7FA]" />
               <div className="space-y-5">
-                <div className="h-4 w-1/3 rounded bg-mist" />
-                <div className="h-12 w-3/4 rounded bg-mist" />
-                <div className="h-10 w-1/2 rounded bg-mist" />
-                <div className="h-24 rounded bg-mist" />
+                <div className="h-4 w-1/3 rounded bg-[#F5F7FA]" />
+                <div className="h-12 w-3/4 rounded bg-[#F5F7FA]" />
+                <div className="h-10 w-1/2 rounded bg-[#F5F7FA]" />
+                <div className="h-24 rounded bg-[#F5F7FA]" />
               </div>
             </div>
           </div>
@@ -91,16 +91,16 @@ export default function ProductDetails() {
         {error && (
           <div className="mx-auto max-w-xl px-6 py-32 text-center">
             <h1 className="text-3xl font-semibold">{error}</h1>
-            <Link to="/shop" className="mt-6 inline-flex h-12 items-center rounded-[10px] bg-tint px-5 text-sm font-semibold text-brand">Back to shop</Link>
+            <Link to="/shop" className="mt-6 inline-flex h-12 items-center rounded-[10px] bg-[#EFF6FF] px-5 text-sm font-semibold text-[#2563EB]">Back to shop</Link>
           </div>
         )}
         {!loading && product && (
           <>
             <section className="mx-auto flex max-w-360 flex-col gap-8 px-4 py-10 sm:px-8 lg:px-30 lg:py-12">
-              <p className="text-xs text-muted">
-                <Link to="/" className="hover:text-brand">Home</Link>
+              <p className="text-xs text-[#6B7280]">
+                <Link to="/" className="hover:text-[#2563EB]">Home</Link>
                 &nbsp;/&nbsp;
-                <Link to={`/shop?category=${encodeURIComponent(product.category)}`} className="hover:text-brand">{product.category}</Link>
+                <Link to={`/shop?category=${encodeURIComponent(product.category)}`} className="hover:text-[#2563EB]">{product.category}</Link>
                 &nbsp;/&nbsp;
                 <span>{product.name}</span>
               </p>
@@ -111,7 +111,7 @@ export default function ProductDetails() {
               <ProductSpecs product={product} />
             </section>
             {related.length > 0 && (
-              <section className="bg-mist">
+              <section className="bg-[#F5F7FA]">
                 <div className="mx-auto max-w-360 px-4 py-12 sm:px-8 lg:px-30 lg:py-16">
                   <h2 className="text-3xl font-semibold leading-[1.15] lg:text-4xl">Complete your setup.</h2>
                   <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
