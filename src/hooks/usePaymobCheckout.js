@@ -75,7 +75,7 @@ export function usePaymobCheckout() {
       if (isSuccess) {
         const orderRecord = finalizePaymobOrder({
           id: paramsObj.id,
-          order: paramsObj.order,
+          order: paramsObj.order || paramsObj.order_id,
         });
         setPaymobSession(null);
         setCart([]);
@@ -109,7 +109,8 @@ export function usePaymobCheckout() {
   // Detect Paymob callback query params on redirect (or forward from iframe to parent)
   useEffect(() => {
     const hasCallback =
-      searchParams.has("success") && (searchParams.has("id") || searchParams.has("order"));
+      searchParams.has("success") &&
+      (searchParams.has("id") || searchParams.has("order") || searchParams.has("order_id"));
     if (!hasCallback) return;
 
     const paramsObj = Object.fromEntries(searchParams.entries());

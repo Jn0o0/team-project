@@ -202,7 +202,7 @@ export async function initiatePaymobPayment(orderData) {
     body: JSON.stringify({
       ...orderData,
       merchantOrderId,
-      returnUrl: `${window.location.origin}/order-confirmation?orderId=${merchantOrderId}`,
+      returnUrl: `${window.location.origin}/order-confirmation/${merchantOrderId}`,
     }),
   });
 

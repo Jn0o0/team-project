@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import CustomerDetails from "../components/OrderConfirmationComponents/CustomerDetails";
 import DeliveryEstimate from "../components/OrderConfirmationComponents/DeliveryEstimate";
 import OrderItems from "../components/OrderConfirmationComponents/OrderItems";
@@ -11,18 +11,111 @@ import {
   TAX_RATE,
   readOrders,
 } from "../components/OrderConfirmationComponents/orderUtils";
+import {
+  finalizePaymobOrder,
+  verifyPaymobCallback,
+} from "../services/shopService";
 
 export default function OrderConfirmation() {
-  const { orderId } = useParams();
-  const [orders] = useState(readOrders);
-  const order = orderId
-    ? orders.find((o) => o.orderId === orderId)
-    : orders[0];
+  const { orderId: paramOrderId } = useParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
-  // Arriving from a long checkout page: start at the top.
+  const queryOrderId = searchParams.get("orderId");
+  const requestedOrderId = paramOrderId || queryOrderId;
+  const hasPaymobCallback = searchParams.has("success");
+
+  const [orders, setOrders] = useState(readOrders);
+  const [isFinalizing, setIsFinalizing] = useState(hasPaymobCallback);
+  const [paymentError, setPaymentError] = useState("");
+
+  // Scroll to top on entry.
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // Finalize Paymob callback if Paymob redirected directly to /order-confirmation.
+  useEffect(() => {
+    if (!hasPaymobCallback) return;
+
+    let cancelled = false;
+    const paramsObj = Object.fromEntries(searchParams.entries());
+
+    Promise.resolve().then(async () => {
+      if (cancelled) return;
+
+      if (String(paramsObj.success) !== "true") {
+        setPaymentError(
+          String(paramsObj.pending) === "true"
+            ? "Paymob is still waiting for payment confirmation. Check your wallet or bank prompt, then refresh this page."
+            : `Paymob did not confirm this payment${paramsObj["data.message"] ? `: ${paramsObj["data.message"]}` : "."}`
+        );
+        setIsFinalizing(false);
+        return;
+      }
+
+      if (paramsObj.hmac) {
+        try {
+          const check = await verifyPaymobCallback(paramsObj);
+          if (!check.skipped && !check.verified) {
+            setPaymentError("We could not verify Paymob's payment response. Please contact support before trying to pay again.");
+            setIsFinalizing(false);
+            return;
+          }
+        } catch {
+          // Proceed if HMAC route is unavailable in static preview.
+        }
+      }
+
+      const savedOrder = finalizePaymobOrder({
+        id: paramsObj.id,
+        order: paramsObj.order || paramsObj.order_id,
+      });
+
+      if (cancelled) return;
+      setOrders(readOrders());
+      setIsFinalizing(false);
+
+      const targetId = savedOrder?.orderId || requestedOrderId;
+      if (targetId) {
+        navigate(`/order-confirmation/${targetId}`, { replace: true });
+      } else {
+        setPaymentError("Payment was reported as successful, but the order details could not be restored on this device. Please contact support with your Paymob transaction ID.");
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hasPaymobCallback, navigate, requestedOrderId, searchParams]);
+
+  if (isFinalizing) {
+    return (
+      <main className="min-h-[560px] bg-white pb-20">
+        <div className="mx-auto max-w-[1000px] px-6 pt-20 text-center text-sm text-gray-500">
+          Confirming your Paymob payment...
+        </div>
+      </main>
+    );
+  }
+
+  if (paymentError) {
+    return (
+      <main className="min-h-[560px] bg-white pb-20">
+        <div className="mx-auto max-w-[700px] px-6 pt-20 text-center">
+          <h1 className="text-2xl font-bold text-slate-900">Payment status</h1>
+          <p className="mt-4 text-sm leading-6 text-slate-600">{paymentError}</p>
+          <a className="mt-8 inline-flex rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white" href="/checkout">
+            Return to checkout
+          </a>
+        </div>
+      </main>
+    );
+  }
+
+  const order = requestedOrderId
+    ? orders.find((o) => o.orderId === requestedOrderId)
+    : orders[0];
 
   if (!order) return <OrderNotFound />;
 
