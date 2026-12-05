@@ -1,7 +1,7 @@
 import Button from '../Button'
 import hero_ph from '../../assets/images/herohome.svg'
 
-export default function HeroSection() {
+export default function Hero() {
   return (
     <section className="bg-[#111827]">
       <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-2 lg:px-[120px] lg:py-16">
